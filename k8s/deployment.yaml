@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: itticket-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: itticket-app
+  template:
+    metadata:
+      labels:
+        app: itticket-app
+    spec:
+      containers:
+        - name: itticket-app
+          image: itticket-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000

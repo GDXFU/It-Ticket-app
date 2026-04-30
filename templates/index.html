@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT Ticket App</title>
+</head>
+<body>
+    <h1>IT Help Desk Ticket App</h1>
+
+    <form method="POST">
+        <p>Name:</p>
+        <input type="text" name="name" required>
+
+        <p>Issue:</p>
+        <input type="text" name="issue" required>
+
+        <p>Priority:</p>
+        <select name="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Submit Ticket</button>
+    </form>
+
+    <h2>Submitted Tickets</h2>
+
+    {% for ticket in tickets %}
+        <div>
+            <p><strong>Name:</strong> {{ ticket.name }}</p>
+            <p><strong>Issue:</strong> {{ ticket.issue }}</p>
+            <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+            <p><strong>Status:</strong> {{ ticket.status }}</p>
+            <hr>
+        </div>
+    {% endfor %}
+</body>
+</html>

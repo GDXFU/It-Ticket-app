@@ -1,0 +1,6 @@
+services:
+  itticket-app:
+    build: .
+    container_name: itticket-app
+    ports:
+      - "5000:5000"
